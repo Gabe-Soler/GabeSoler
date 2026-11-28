@@ -1,27 +1,60 @@
 @import "tailwindcss";
 
-/* Black on white, Inter and JetBrains Mono, one narrow column. Mobile first: base styles
-   are for phones; wider screens only get a wider gutter. */
+/* Black and white, Inter and JetBrains Mono, one narrow column. Mobile first:
+   base styles are for phones; wider screens get a wider gutter and a date column.
+   Dark mode follows the visitor's system setting. */
 @theme {
-  --color-ink: #000000;
+  --color-ink: #0a0a0a;
   --color-bg: #ffffff;
+  /* Hairlines: rules, the role rail and link underlines at rest. */
+  --color-line: color-mix(in srgb, var(--color-ink) 14%, var(--color-bg));
+  /* Link underlines at rest: darker than the rules, so links read as links. */
+  --color-link-line: color-mix(in srgb, var(--color-ink) 40%, var(--color-bg));
 
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #f2f2f2;
+    --color-bg: #0a0a0a;
+  }
+}
+
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: light dark;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    font-feature-settings: 'cv11', 'ss01';
     color: var(--color-ink);
     background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headings break into even lines; body text avoids a lone last word. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Dates and figures line up. */
+  .font-mono,
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -32,6 +65,7 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
@@ -46,12 +80,37 @@
   }
 }
 
+/* Inline link: a grey underline at rest; on hover a solid one grows in from the left.
+   On an external link it sits on the inner text span, so the hover is the anchor's. */
 @utility link {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  text-decoration-thickness: 1px;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--color-link-line), var(--color-link-line));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 0.25s ease;
 
-  &:hover {
-    text-decoration-thickness: 2px;
+  &:hover,
+  a:hover > & {
+    background-size: 100% 1px, 100% 1px;
+  }
+}
+
+/* Route changes crossfade (React Router's viewTransition). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
   }
 }

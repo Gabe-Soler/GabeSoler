@@ -1,4 +1,5 @@
 import { SITE } from '../site.config';
+import { TextLink } from './TextLink';
 
 /* global __BUILD__ */
 const BUILD = typeof __BUILD__ === 'undefined' ? {} : __BUILD__;
@@ -14,17 +15,12 @@ const LINKS = [
 
 export function Footer() {
   return (
-    <footer className="wrap mt-10 border-t pt-4 pb-[max(32px,env(safe-area-inset-bottom))] text-sm">
+    <footer className="wrap border-line mt-16 border-t pt-5 pb-[max(32px,env(safe-area-inset-bottom))] text-sm">
       <p className="flex flex-wrap gap-x-4 gap-y-1">
         {LINKS.map((item) => (
-          <a
-            key={item.label}
-            className="link"
-            href={item.href}
-            {...(item.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
-          >
+          <TextLink key={item.label} href={item.href}>
             {item.label}
-          </a>
+          </TextLink>
         ))}
       </p>
       {buildDate && <p className="mt-2">last updated: {buildDate}</p>}

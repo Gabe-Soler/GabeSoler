@@ -8,7 +8,7 @@ import { PROJECT_GROUPS, PROJECTS } from '../data/projects';
 import { NOW, SITE } from '../site.config';
 
 const muted = 'text-sm';
-const date = 'font-mono text-xs';
+const date = 'font-mono text-xs sm:shrink-0 sm:whitespace-nowrap';
 
 export function Home() {
   const contributions = CONTRIBUTIONS.days.reduce((sum, day) => sum + day.count, 0);
@@ -83,16 +83,23 @@ export function Home() {
   );
 }
 
-/** One entry's first line: bold title and badge, with the date on its own line under it. */
+/**
+ * One entry's first line: title and placement pill, then the date. On phones the
+ * date sits under the title; from `sm` up it moves to a right-hand column.
+ */
 function Head({ title, badge, date: when }) {
   return (
-    <>
-      <p className="font-bold">
+    <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-6">
+      <p className="font-medium tracking-[-0.01em]">
         {title}
-        {badge && <span className="bg-ink text-bg ml-2 px-1 text-xs font-normal whitespace-nowrap">{badge}</span>}
+        {badge && (
+          <span className="ml-2 inline-block rounded-full border px-2 align-[1px] text-[11px] leading-[18px] font-normal whitespace-nowrap">
+            {badge}
+          </span>
+        )}
       </p>
       {when && <p className={date}>{when}</p>}
-    </>
+    </div>
   );
 }
 
@@ -111,7 +118,7 @@ function Job({ job }) {
   return (
     <Item>
       <Head title={job.company} date={job.date} />
-      <div className="mt-2 space-y-3 border-l pl-3">
+      <div className="border-line mt-3 space-y-4 border-l pl-4">
         {job.roles.map((role) => (
           <div key={role.role}>
             <Head title={role.role} date={role.date} />
