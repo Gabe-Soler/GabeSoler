@@ -25,8 +25,11 @@ export function Home() {
                 {item.text}{' '}
                 {item.links.map((link, i) => (
                   <span key={link.href}>
-                    {i > 0 && ', '}
-                    <TextLink href={link.href}>{link.label}</TextLink>
+                    {i > 0 && ' '}
+                    <span className="whitespace-nowrap">
+                      <TextLink href={link.href}>{link.label}</TextLink>
+                      {i < item.links.length - 1 && ','}
+                    </span>
                   </span>
                 ))}
               </Item>

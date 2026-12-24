@@ -10,18 +10,18 @@ export const PROJECT_GROUPS = [
 // `placement` shows as a highlighted badge after the title. `date` and `summary` are optional.
 export const PROJECTS = [
   {
-    title: 'GMUX',
+    title: 'Soler',
     group: 'independent',
     date: 'Nov 2026 – Present',
-    href: 'https://gabe-soler.github.io/GMUX/',
-    summary: 'A fork of the cmux terminal for watching AI coding agents work',
+    href: 'https://gabe-soler.github.io/soler-terminal/',
+    summary: 'Keep your agents in orbit: a terminal where you orchestrate your coding agents with your voice',
     points: [
-      'Adds a VS Code-style file explorer that follows the focused terminal, colours files by git status, and marks files an agent recently edited',
-      'Follow-agent mode opens each file an agent touches beside its terminal as a live diff, line by line',
+      'Command Mode (beta) is one chat, by voice or typing, that starts Claude Code workers across projects and says when they finish or need an answer',
+      'A fork of cmux that adds a VS Code-style file explorer marking files an agent recently edited, and a follow-agent mode that opens each one beside its terminal as a live diff',
     ],
     links: [
-      { href: 'https://gabe-soler.github.io/GMUX/', label: 'site' },
-      { href: 'https://github.com/Gabe-Soler/GMUX', label: 'github' },
+      { href: 'https://gabe-soler.github.io/soler-terminal/', label: 'site' },
+      { href: 'https://github.com/Gabe-Soler/soler-terminal', label: 'github' },
     ],
   },
   {
