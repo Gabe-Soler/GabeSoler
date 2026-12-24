@@ -8,6 +8,7 @@ export const PROJECT_GROUPS = [
 // Newest first within each group. Rendered as "> title — summary" with the points
 // as smaller sub-bullets. `href` links the title; `links` go on a last line of their own;
 // `placement` shows as a highlighted badge after the title. `date` and `summary` are optional.
+// `visual` adds a small moving picture that links out; its scenes are in components/ProjectVisual.jsx.
 export const PROJECTS = [
   {
     title: 'Soler',
@@ -23,6 +24,11 @@ export const PROJECTS = [
       { href: 'https://terminal.gabrielsoler.ca', label: 'site' },
       { href: 'https://github.com/Gabe-Soler/soler-terminal', label: 'github' },
     ],
+    visual: {
+      scene: 'orbit',
+      href: 'https://terminal.gabrielsoler.ca',
+      label: 'Open Soler’s website (new tab). Animation: three project windows circling Saturn',
+    },
   },
   {
     title: 'ArcadiaOS',

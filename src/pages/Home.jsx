@@ -1,4 +1,5 @@
 import { Item, List, SubList } from '../components/List';
+import { ProjectVisual } from '../components/ProjectVisual';
 import { Section } from '../components/Section';
 import { TextLink } from '../components/TextLink';
 import CONTRIBUTIONS from '../data/contributions.json';
@@ -145,6 +146,7 @@ function Project({ project }) {
       />
       {project.summary && <p className={muted}>{project.summary}</p>}
       {(project.points.length > 0 || project.links) && <SubList items={withLinks(project.points, project.links)} />}
+      {project.visual && <ProjectVisual {...project.visual} />}
     </Item>
   );
 }
