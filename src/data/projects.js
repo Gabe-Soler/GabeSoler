@@ -45,6 +45,12 @@ export const PROJECTS = [
       { href: 'https://github.com/Gabe-Soler/arcadiaos', label: 'github' },
       { href: 'https://pypi.org/project/arcadiabench/', label: 'pypi' },
     ],
+    visual: {
+      scene: 'pad',
+      href: 'https://arcadiabench.com/viewer/?log=../results/v1.0/replays/landing-pad-large-nominal-1.jsonl.gz',
+      label: 'Open this run in the ArcadiaBench replay viewer (new tab). Animation: 20 robots building a landing pad on Mars at night',
+      caption: 'Real run: ArcadiaOS directing 20 robots in ArcadiaBench. Sped up, paths smoothed, lighting illustrative.',
+    },
   },
   {
     title: 'RITC x Smith 2026 Algorithmic Trading Competition',
