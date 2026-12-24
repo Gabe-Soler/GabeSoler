@@ -19,7 +19,7 @@ export const NOW = [
     text: 'Building and exploring:',
     links: [
       { label: 'ArcadiaOS', href: 'https://gabe-soler.github.io/arcadiabench/viewer/' },
-      { label: 'Soler', href: 'https://gabe-soler.github.io/soler-terminal/' },
+      { label: 'Soler', href: 'https://terminal.gabrielsoler.ca' },
       { label: 'StraddleX', href: '#research' },
     ],
   },
