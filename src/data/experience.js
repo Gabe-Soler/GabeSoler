@@ -1,4 +1,4 @@
-// Newest first. Rendered as "> role @ company — date" with the points as smaller sub-bullets.
+// Newest first. Shown in the "Full experience" panel.
 // An entry with `roles` instead is one company block, like LinkedIn, with each role
 // under it, newest first.
 export const EXPERIENCE = [

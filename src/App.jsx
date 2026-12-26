@@ -1,12 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { ScrollManager } from './components/ScrollManager';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
-import { Home } from './pages/Home';
-import { DesignPage } from './pages/DesignPage';
-import { PhotographyPage } from './pages/PhotographyPage';
 import { NotFound } from './pages/NotFound';
+import { Story } from './story/Story';
 
 // Page titles by route. The prerender script uses these for each page's static HTML.
 export const TITLES = {
@@ -20,24 +15,17 @@ export function App() {
   useDocumentTitle(TITLES[pathname] ?? TITLES['/']);
 
   return (
-    <>
-      <ScrollManager />
-      <Header />
-      <main id="top">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/design" element={<DesignPage />} />
-          <Route path="/photography" element={<PhotographyPage />} />
+    <Routes>
+      <Route path="/" element={<Story />} />
 
-          {/* Legacy URLs from the static build. */}
-          <Route path="/index.html" element={<Navigate to="/" replace />} />
-          <Route path="/design.html" element={<Navigate to="/design" replace />} />
-          <Route path="/photography.html" element={<Navigate to="/photography" replace />} />
+      {/* Addresses from the previous site open the story on that slide. */}
+      <Route path="/design" element={<Story start="design" />} />
+      <Route path="/photography" element={<Story start="photography" />} />
+      <Route path="/index.html" element={<Navigate to="/" replace />} />
+      <Route path="/design.html" element={<Navigate to="/design" replace />} />
+      <Route path="/photography.html" element={<Navigate to="/photography" replace />} />
 
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }

@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
-/* Black and white, Inter and JetBrains Mono, one narrow column. Mobile first:
-   base styles are for phones; wider screens get a wider gutter and a date column.
-   Dark mode follows the visitor's system setting. */
+/* Base styles, shared by the photo viewer and the not-found page. The site itself is in story/story.css. */
 @theme {
   --color-ink: #0a0a0a;
   --color-bg: #ffffff;
@@ -11,8 +9,7 @@
   /* Link underlines at rest: darker than the rules, so links read as links. */
   --color-link-line: color-mix(in srgb, var(--color-ink) 40%, var(--color-bg));
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Funnel Display Variable', system-ui, -apple-system, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,7 +30,6 @@
     font-size: 16px;
     line-height: 1.55;
     font-optical-sizing: auto;
-    font-feature-settings: 'cv11', 'ss01';
     color: var(--color-ink);
     background-color: var(--color-bg);
     -webkit-font-smoothing: antialiased;
@@ -49,12 +45,6 @@
   p,
   li {
     text-wrap: pretty;
-  }
-
-  /* Dates and figures line up. */
-  .font-mono,
-  .tabular {
-    font-variant-numeric: tabular-nums;
   }
 
   ::selection {

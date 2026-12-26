@@ -1,14 +1,6 @@
-// Project sections on the home page, in display order.
-export const PROJECT_GROUPS = [
-  { id: 'competitions', title: 'Competitions' },
-  { id: 'research', title: 'Research' },
-  { id: 'independent', title: 'Passion/Side Projects' },
-];
-
-// Newest first within each group. Rendered as "> title — summary" with the points
-// as smaller sub-bullets. `href` links the title; `links` go on a last line of their own;
-// `placement` shows as a highlighted badge after the title. `date` and `summary` are optional.
-// `visual` adds a small moving picture that links out; its scenes are in components/ProjectVisual.jsx.
+// Projects and competitions, newest first within each group. Shown in the detail panels
+// of the story. `href` links the title; `links` go on a line of their own; `placement` and
+// `event` name a competition result. `date`, `summary`, `placement` and `event` are optional.
 export const PROJECTS = [
   {
     title: 'Soler',
@@ -24,11 +16,6 @@ export const PROJECTS = [
       { href: 'https://terminal.gabrielsoler.ca', label: 'site' },
       { href: 'https://github.com/Gabe-Soler/soler-terminal', label: 'github' },
     ],
-    visual: {
-      scene: 'orbit',
-      href: 'https://terminal.gabrielsoler.ca',
-      label: 'Open Soler’s website (new tab). Animation: three project windows circling Saturn',
-    },
   },
   {
     title: 'ArcadiaOS',
@@ -45,12 +32,6 @@ export const PROJECTS = [
       { href: 'https://github.com/Gabe-Soler/arcadiaos', label: 'github' },
       { href: 'https://pypi.org/project/arcadiabench/', label: 'pypi' },
     ],
-    visual: {
-      scene: 'pad',
-      href: 'https://arcadiabench.com/viewer/?log=../results/v1.0/replays/landing-pad-large-nominal-1.jsonl.gz',
-      label: 'Open this run in the ArcadiaBench replay viewer (new tab). Animation: 20 robots building a landing pad on Mars at night',
-      caption: 'Real run: ArcadiaOS directing 20 robots in ArcadiaBench. Sped up, paths smoothed, lighting illustrative.',
-    },
   },
   {
     title: 'RITC x Smith 2026 Algorithmic Trading Competition',
@@ -80,7 +61,8 @@ export const PROJECTS = [
     date: 'Aug 2026',
     href: 'https://repo-world.vercel.app/',
     placement: '3rd place',
-    summary: 'Explore your codebase as a city and fight bugs with Greptile (Y Combinator hackathon, San Francisco)',
+    summary: 'Explore your codebase as a city and fight bugs with Greptile',
+    event: 'Greptile x Y Combinator hackathon, San Francisco',
     points: [],
   },
   {

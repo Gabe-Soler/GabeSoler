@@ -10,18 +10,3 @@ export const SITE = {
   github: 'https://github.com/Gabe-soler',
   linkedin: 'https://linkedin.com/in/gabriel-soler-gs',
 };
-
-// "Currently" on the home page. Keep it current; three or four is plenty.
-// An item is a string, or { text, links } to follow the text with a list of links.
-export const NOW = [
-  'Portfolio Manager, QUANTT Long/Short Gamma Desk',
-  {
-    text: 'Building and exploring:',
-    links: [
-      { label: 'ArcadiaOS', href: 'https://gabe-soler.github.io/arcadiabench/viewer/' },
-      { label: 'Soler', href: 'https://terminal.gabrielsoler.ca' },
-      { label: 'StraddleX', href: '#research' },
-    ],
-  },
-  'Incoming Global Markets Program Summer Analyst, RBC (May 2027)',
-];

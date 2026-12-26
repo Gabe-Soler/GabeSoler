@@ -38,7 +38,7 @@ export const PHOTO_CATEGORIES = [
   },
   {
     id: "landscape",
-    title: "Landscape",
+    title: "Landscapes",
     alt: "Landscape photography by Gabriel Soler",
     photos: [
       { name: "DSCF1462", width: 1333, height: 2000 },
@@ -72,7 +72,7 @@ export const PHOTO_CATEGORIES = [
   },
   {
     id: "city",
-    title: "City",
+    title: "Cities",
     alt: "City photography by Gabriel Soler",
     photos: [
       { name: "DSCF1130", width: 1333, height: 2000 },
