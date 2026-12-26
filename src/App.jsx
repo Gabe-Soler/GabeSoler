@@ -5,7 +5,7 @@ import { Story } from './story/Story';
 
 // Page titles by route. The prerender script uses these for each page's static HTML.
 export const TITLES = {
-  '/': 'Gabriel Soler | AI & Trading',
+  '/': 'Gabe Soler | Robots, agents, side quests',
   '/design': 'Design | Gabriel Soler',
   '/photography': 'Photography | Gabriel Soler',
 };
