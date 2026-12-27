@@ -34,6 +34,19 @@ export const PROJECTS = [
     ],
   },
   {
+    title: 'Voyn Audio',
+    group: 'independent',
+    date: 'Dec 2026 – Present',
+    summary: 'A 3D-printed Bluetooth speaker, in progress',
+    points: [
+      'The enclosure is written in Python with CadQuery: seven parts for a Bambu Lab A1',
+      'One full-range driver in a sealed 3-litre chamber, sized from the driver’s published specs',
+      'Planned: an ESP32 for Bluetooth and sound tuning, with one knob for volume and power',
+      'Version 2 of a speaker I first designed and printed in grade 11',
+    ],
+    links: [],
+  },
+  {
     title: 'RITC x Smith 2026 Algorithmic Trading Competition',
     group: 'competitions',
     date: 'Nov 2026',

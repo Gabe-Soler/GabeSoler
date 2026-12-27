@@ -7,11 +7,16 @@ import { prefersReducedMotion } from '../hooks/reducedMotion';
 import { Sheet } from './Sheet';
 import { Gallery } from './Gallery';
 import { FullExperience, ProjectDetails } from './Details';
+import { Film } from './Film';
 import { Typed } from './Typed';
 import cnTower from './assets/cn-tower.webp';
 import cnTowerSmall from './assets/cn-tower-900.webp';
 import solerApp from './assets/soler-app.webp';
 import repoWorldApp from './assets/repoworld.webp';
+import voynFilm from './assets/voyn-assembly.mp4';
+import voynFilmSmall from './assets/voyn-assembly.webm';
+import voynInside from './assets/voyn-inside.webp';
+import voynPoster from './assets/voyn-poster.webp';
 import './story.css';
 
 // In order. `ink` colours the progress bars; `room` is the page around the phone frame on desktop.
@@ -20,6 +25,7 @@ export const SLIDES = [
   { id: 'arcadiaos', name: 'ArcadiaOS', ink: '#22130c', room: '#8a5a3f' },
   { id: 'soler', name: 'Soler', ink: '#fff', room: '#0b111b' },
   { id: 'repoworld', name: 'RepoWorld', ink: '#241f1a', room: '#5c8dbb' },
+  { id: 'voyn', name: 'Voyn Audio', ink: '#fff', room: '#4a5a38' },
   { id: 'photography', name: 'Photography', ink: '#fff', room: '#2b2521' },
   { id: 'design', name: 'Design', ink: '#14201f', room: '#9fb5b5' },
   { id: 'more', name: 'Also me', ink: '#14161a', room: '#cfd6dd' },
@@ -27,6 +33,10 @@ export const SLIDES = [
 
 const REEL = ['DSCF9557', '_MG_0114', 'DSCF1191', '_MG_7209'];
 const WALL = ['ONE BOT', 'CTRLX_VOL02_Poster4', 'CTRLX_VOL02_poster5'];
+const VOYN_FILM = [
+  { src: voynFilmSmall, type: 'video/webm' },
+  { src: voynFilm, type: 'video/mp4' },
+];
 const project = (title) => PROJECTS.find((p) => p.title === title);
 
 /** The whole site: full-screen slides you tap or swipe through, with a panel under most of them. */
@@ -160,6 +170,7 @@ export function Story({ start = 'hello' }) {
   };
 
   const panel = (id) => ({ open: open && slide.id === id, onClose: () => setOpen(false) });
+  const isNear = (id) => Math.abs(SLIDES.findIndex((s) => s.id === id) - current) <= 1;
   const at = (id) => ({ id, className: 'slide', inert: slide.id !== id || open });
 
   return (
@@ -234,6 +245,17 @@ export function Story({ start = 'hello' }) {
               <SwipeUp onClick={openPanel}>details</SwipeUp>
               <button className="btn" type="button" onClick={() => scenes.current?.fixBug()}>
                 {bugs ? `Fix a bug (${bugs} left)` : 'Bring the bugs back'}
+              </button>
+            </div>
+          </section>
+
+          <section {...at('voyn')}>
+            <Film sources={VOYN_FILM} poster={voynPoster} near={isNear('voyn')} active={slide.id === 'voyn' && !open} />
+            <h2>Voyn Audio</h2>
+            <p className="lede">A Bluetooth speaker from scratch</p>
+            <div className="foot">
+              <button className="btn" type="button" onClick={openPanel}>
+                See what’s inside
               </button>
             </div>
           </section>
@@ -322,6 +344,11 @@ export function Story({ start = 'hello' }) {
           <img src={repoWorldApp} width="1211" height="908" loading="lazy" alt="Inside RepoWorld: a blocky landscape with red beams marking issues and a map of the repository" />
           <ProjectDetails project={project('RepoWorld')} />
           <p className="fine">The city on the slide is an illustration in RepoWorld’s style.</p>
+        </Sheet>
+        <Sheet title="Voyn Audio" {...panel('voyn')}>
+          <img src={voynInside} width="1100" height="1070" loading="lazy" alt="The speaker cut in half: the driver and sealed chamber on top, the electronics and volume knob below" />
+          <ProjectDetails project={project('Voyn Audio')} />
+          <p className="fine">Rendered from the CAD model. The circuit boards are stand-ins.</p>
         </Sheet>
         <Sheet title="Photography" {...panel('photography')}>
           {PHOTO_CATEGORIES.map((c) => (
