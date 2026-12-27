@@ -68,6 +68,7 @@ function Points({ items }) {
 }
 
 function Links({ items }) {
+  if (!items.length) return null;
   return (
     <nav>
       {items.map((link) => (
