@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SITE } from '../site.config';
-import { DESIGNS, DESIGNS_ALT, DESIGNS_FOLDER } from '../data/designs';
+import { DESIGNS, DESIGNS_ALT, DESIGNS_FOLDER, FREE_FLOW } from '../data/designs';
 import { PHOTO_CATEGORIES, PHOTOS_FOLDER } from '../data/photos';
 import { PROJECTS } from '../data/projects';
 import { prefersReducedMotion } from '../hooks/reducedMotion';
@@ -285,7 +285,7 @@ export function Story({ start = 'hello' }) {
             </div>
             <div className="foot">
               <button className="btn" type="button" onClick={openPanel}>
-                See the posters
+                See the designs
               </button>
             </div>
           </section>
@@ -355,8 +355,9 @@ export function Story({ start = 'hello' }) {
             <Gallery key={c.id} title={c.title} images={c.photos} folder={PHOTOS_FOLDER} alt={c.alt} viewer={viewer} />
           ))}
         </Sheet>
-        <Sheet title="Graphic Design" {...panel('design')}>
-          <Gallery images={DESIGNS} folder={DESIGNS_FOLDER} alt={DESIGNS_ALT} viewer={viewer} />
+        <Sheet title="Design" {...panel('design')}>
+          <Gallery {...FREE_FLOW} folder={DESIGNS_FOLDER} viewer={viewer} />
+          <Gallery title="Posters" images={DESIGNS} folder={DESIGNS_FOLDER} alt={DESIGNS_ALT} viewer={viewer} />
         </Sheet>
         <Sheet title="Full experience" {...panel('more')} prerender>
           <FullExperience />

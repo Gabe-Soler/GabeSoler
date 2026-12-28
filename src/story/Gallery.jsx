@@ -4,7 +4,7 @@ import { Lightbox } from '../components/Lightbox';
 import { imageAlt } from '../components/imageAlt';
 
 /** Two columns of small copies (public/thumbs), landscape shots full width. Tap one for the full-size viewer. */
-export function Gallery({ title, images, folder, alt, viewer }) {
+export function Gallery({ title, note, images, folder, alt, viewer }) {
   const [index, setIndex] = useState(null);
   const show = useCallback(
     (i) => {
@@ -22,6 +22,7 @@ export function Gallery({ title, images, folder, alt, viewer }) {
   return (
     <section>
       {title && <h3>{title}</h3>}
+      {note && <p className="note">{note}</p>}
       <div className="gallery">
         {images.map((image, i) => (
           <button key={image.name} type="button" className={image.width > image.height ? 'wide' : ''} onClick={() => show(i)}>

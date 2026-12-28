@@ -21,5 +21,16 @@ export const DESIGNS = [
   { name: "Speedtail - FusionFrame", alt: "Speedtail, FusionFrame series", width: 1333, height: 2000 },
 ];
 
+// Architecture concept, shown above the posters.
+export const FREE_FLOW = {
+  title: "Free Flow Sheridan",
+  note: "A bus stop and bike share concept for Sheridan College, modelled in SketchUp and rendered in Twinmotion",
+  images: [
+    { name: "Free Flow Sheridan - bus", alt: "Free Flow Sheridan: a curved copper roof over bike racks and lockers, with a bus pulling in", width: 1920, height: 1080 },
+    { name: "Free Flow Sheridan - roof", alt: "Free Flow Sheridan from above: a green roof with a solar panel at its centre", width: 1920, height: 1080 },
+    { name: "Free Flow Sheridan - lamp", alt: "Free Flow Sheridan: a cyclist beside the glowing lamp and its round seat", width: 1920, height: 1080 },
+  ],
+};
+
 export const DESIGNS_FOLDER = "Design";
 export const DESIGNS_ALT = "Design by Gabriel Soler";
